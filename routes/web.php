@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Customer\FeedbackController as CustomerFeedbackController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ModulePlaceholderController;
@@ -36,7 +38,9 @@ Route::prefix('admin')
             ->name('users.restore');
 
         // TODO (Orang 2): Mount CRUD kategori & fasilitas lapangan (admin.facilities.*) di sini.
-        // TODO (Orang 4): Mount moderasi ulasan & feedback admin di sini.
+        Route::get('/feedbacks', [AdminFeedbackController::class, 'index'])->name('feedbacks.index');
+        Route::patch('/feedbacks/{feedback}', [AdminFeedbackController::class, 'update'])->name('feedbacks.update');
+        Route::delete('/feedbacks/{feedback}', [AdminFeedbackController::class, 'destroy'])->name('feedbacks.destroy');
     });
 
 Route::prefix('staff')
@@ -61,7 +65,7 @@ Route::prefix('customer')
 
         // TODO (Orang 2): Mount daftar & filter fasilitas publik/customer di sini.
         // TODO (Orang 3): Mount CRUD booking, reschedule, Midtrans Snap, dan e-tiket QR di sini.
-        // TODO (Orang 4): Mount form ulasan & feedback customer di sini.
+        Route::resource('feedbacks', CustomerFeedbackController::class)->except(['show']);
     });
 
 require __DIR__.'/auth.php';

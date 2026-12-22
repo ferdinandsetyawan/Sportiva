@@ -38,7 +38,6 @@ return [
             'summary_key' => 'sportiva.modules.feedback.summary',
             'owner' => 'Orang 4',
             'roles' => [User::ROLE_ADMIN, User::ROLE_CUSTOMER],
-            // TODO (Orang 4): Ganti placeholder ini ke route ulasan & feedback saat CRUD 4 selesai.
         ],
     ],
 
@@ -87,10 +86,9 @@ return [
                     ],
                     [
                         'label_key' => 'sportiva.nav.feedback',
-                        'route' => 'modules.show',
-                        'params' => ['module' => 'feedback'],
-                        'active_module' => 'feedback',
-                        'coming_soon' => true,
+                        'route' => 'admin.feedbacks.index',
+                        'active' => 'admin.feedbacks.*',
+                        'coming_soon' => false,
                     ],
                 ],
             ],
@@ -182,10 +180,9 @@ return [
                     ],
                     [
                         'label_key' => 'sportiva.nav.feedback',
-                        'route' => 'modules.show',
-                        'params' => ['module' => 'feedback'],
-                        'active_module' => 'feedback',
-                        'coming_soon' => true,
+                        'route' => 'customer.feedbacks.index',
+                        'active' => 'customer.feedbacks.*',
+                        'coming_soon' => false,
                     ],
                 ],
             ],
