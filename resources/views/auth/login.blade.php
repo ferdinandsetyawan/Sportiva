@@ -1,7 +1,7 @@
 <x-guest-layout :title="__('sportiva.auth.login_title')">
     <div class="space-y-6">
         <div class="space-y-1.5">
-            <h1 class="text-xl font-bold">{{ __('sportiva.auth.login_title') }}</h1>
+            <h1 class="sp-display text-3xl font-extrabold uppercase text-[var(--ink-primary)]">{{ __('sportiva.auth.login_title') }}</h1>
             <p class="text-sm sp-muted">{{ __('sportiva.auth.login_subtitle') }}</p>
         </div>
 

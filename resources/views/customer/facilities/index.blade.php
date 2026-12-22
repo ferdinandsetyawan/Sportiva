@@ -1,7 +1,7 @@
 <x-app-layout :title="__('facilities.customer.title')">
     <x-slot name="header">
         <div class="space-y-1">
-            <h1 class="text-2xl font-bold">{{ __('facilities.customer.title') }}</h1>
+            <h1 class="sp-display text-3xl sm:text-4xl font-extrabold uppercase text-[var(--ink-primary)]">{{ __('facilities.customer.title') }}</h1>
             <p class="text-sm sp-muted">{{ __('facilities.customer.subtitle') }}</p>
         </div>
     </x-slot>
@@ -241,12 +241,14 @@
                         $latestClose = $openSchedules->max('close_time');
                         $hasPeak = $openSchedules->contains(fn ($s) => $s->hasPeakPricing());
                     @endphp
-                    <article class="sp-card overflow-hidden flex flex-col">
+                    <article class="sp-card-interactive overflow-hidden flex flex-col">
                         <div class="h-44 bg-[var(--surface-subtle)] border-b sp-divider overflow-hidden">
                             @if ($item->photoUrl())
                                 <img
                                     src="{{ $item->photoUrl() }}"
                                     alt="{{ $item->name }}"
+                                    width="640"
+                                    height="352"
                                     class="w-full h-full object-cover"
                                 >
                             @else

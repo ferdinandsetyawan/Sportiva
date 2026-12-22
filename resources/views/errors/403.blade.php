@@ -10,7 +10,7 @@
 <body class="antialiased sp-surface-page min-h-screen flex flex-col">
     <a href="#main-content" class="skip-link">{{ __('sportiva.skip_to_content') }}</a>
 
-    <header class="border-b sp-divider bg-[var(--surface-card)]">
+    <header class="border-t-[3px] border-t-[var(--accent)] border-b sp-divider bg-[var(--surface-card)]">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
             <x-sportiva-brand :href="route('home')" />
             <div class="flex items-center gap-2">
@@ -21,9 +21,9 @@
     </header>
 
     <main id="main-content" tabindex="-1" class="flex-1 flex items-center justify-center px-4 py-12">
-        <div class="sp-card max-w-lg w-full p-6 sm:p-8 space-y-4">
-            <span class="sp-badge sp-badge-danger">HTTP 403</span>
-            <h1 class="text-xl sm:text-2xl font-bold">
+        <div class="sp-card-accent max-w-lg w-full p-6 sm:p-8 space-y-4">
+            <span class="sp-badge sp-badge-solid-red">HTTP 403</span>
+            <h1 class="sp-display text-2xl sm:text-3xl font-extrabold uppercase">
                 {{ __('sportiva.errors.forbidden_heading') }}
             </h1>
             <p class="text-sm sp-muted leading-relaxed">

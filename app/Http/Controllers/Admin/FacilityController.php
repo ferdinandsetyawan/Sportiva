@@ -148,12 +148,14 @@ class FacilityController extends Controller
         $photoPath = $facility->photo_path;
 
         if ($request->boolean('remove_photo') && $photoPath) {
-            Storage::disk('public')->delete($photoPath);
+            if (! str_starts_with($photoPath, 'images/')) {
+                Storage::disk('public')->delete($photoPath);
+            }
             $photoPath = null;
         }
 
         if ($request->hasFile('photo')) {
-            if ($photoPath) {
+            if ($photoPath && ! str_starts_with($photoPath, 'images/')) {
                 Storage::disk('public')->delete($photoPath);
             }
             $photoPath = $request->file('photo')->store('facilities', 'public');

@@ -1,8 +1,8 @@
 <x-app-layout :title="$facility->name">
     <x-slot name="header">
-        <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1">
-                <h1 class="text-2xl font-bold">{{ $facility->name }}</h1>
+                <h1 class="sp-display text-3xl sm:text-4xl font-extrabold uppercase text-[var(--ink-primary)]">{{ $facility->name }}</h1>
                 <p class="text-sm sp-muted">{{ __('facilities.customer.detail_subtitle') }}</p>
             </div>
             <a href="{{ route('customer.facilities.index') }}" class="sp-btn sp-btn-secondary">
@@ -19,6 +19,8 @@
                     <img
                         src="{{ $facility->photoUrl() }}"
                         alt="{{ $facility->name }}"
+                        width="640"
+                        height="420"
                         class="w-full h-64 rounded-lg object-cover border sp-divider"
                     >
                 @else

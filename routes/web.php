@@ -12,10 +12,41 @@ use App\Http\Controllers\MaintenanceSlotController;
 use App\Http\Controllers\ModulePlaceholderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ScheduleController;
+use App\Models\Category;
+use App\Models\Facility;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 
 Route::get('/', function () {
-    return view('welcome');
+    $categories = collect();
+    $facilities = collect();
+    $activeFacilityCount = 0;
+    $lowestHourlyRate = null;
+
+    if (Schema::hasTable('categories') && Schema::hasTable('facilities')) {
+        $categories = Category::query()
+            ->where('is_active', true)
+            ->withCount(['facilities' => fn ($query) => $query->where('is_active', true)])
+            ->orderBy('name')
+            ->get();
+
+        $activeFacilityCount = Facility::query()->where('is_active', true)->count();
+        $lowestHourlyRate = Facility::query()->where('is_active', true)->min('price_per_hour');
+
+        $facilities = Facility::query()
+            ->where('is_active', true)
+            ->with(['category', 'schedules'])
+            ->orderBy('price_per_hour')
+            ->take(6)
+            ->get();
+    }
+
+    return view('welcome', [
+        'categories' => $categories,
+        'facilities' => $facilities,
+        'activeFacilityCount' => $activeFacilityCount,
+        'lowestHourlyRate' => $lowestHourlyRate,
+    ]);
 })->name('home');
 
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');

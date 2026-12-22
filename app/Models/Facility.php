@@ -65,7 +65,15 @@ class Facility extends Model
 
     public function photoUrl(): ?string
     {
-        return $this->photo_path ? asset('storage/'.$this->photo_path) : null;
+        if (! $this->photo_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->photo_path, 'images/')) {
+            return asset($this->photo_path);
+        }
+
+        return asset('storage/'.$this->photo_path);
     }
 
     public function getScheduleForDay(int $dayOfWeek): ?FacilitySchedule
