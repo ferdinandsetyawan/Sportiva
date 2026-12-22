@@ -58,6 +58,7 @@ return [
         'back_to_list' => 'Back to user list',
         'create_submit' => 'Create user',
         'update_submit' => 'Save changes',
+        'reset' => 'Reset',
     ],
 
     'confirm_delete' => [

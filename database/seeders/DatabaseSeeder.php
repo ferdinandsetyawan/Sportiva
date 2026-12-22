@@ -10,7 +10,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
-            // TODO (Orang 2): Tambahkan CategorySeeder, FacilitySeeder, dan ScheduleSeeder di sini.
+            CategorySeeder::class,
+            FacilitySeeder::class,
+            ScheduleSeeder::class,
             // TODO (Orang 3): Tambahkan BookingSeeder dan TransactionSeeder di sini.
             // TODO (Orang 4): Tambahkan ReviewSeeder di sini.
         ]);

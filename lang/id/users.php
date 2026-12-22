@@ -58,6 +58,7 @@ return [
         'back_to_list' => 'Kembali ke daftar pengguna',
         'create_submit' => 'Simpan pengguna baru',
         'update_submit' => 'Simpan perubahan',
+        'reset' => 'Reset',
     ],
 
     'confirm_delete' => [

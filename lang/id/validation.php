@@ -7,6 +7,7 @@ return [
     'alpha' => ':attribute hanya boleh berisi huruf.',
     'array' => ':attribute harus berupa daftar.',
     'before' => ':attribute harus berupa tanggal sebelum :date.',
+    'before_or_equal' => ':attribute harus berupa tanggal sebelum atau sama dengan :date.',
     'between' => [
         'array' => ':attribute harus memiliki antara :min sampai :max item.',
         'file' => ':attribute harus berukuran antara :min sampai :max kilobyte.',
@@ -17,13 +18,20 @@ return [
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
     'current_password' => 'Kata sandi saat ini tidak sesuai.',
     'date' => ':attribute bukan tanggal yang valid.',
+    'date_format' => ':attribute harus sesuai format :format.',
     'email' => ':attribute harus berupa alamat email yang valid.',
     'exists' => ':attribute yang dipilih tidak ditemukan.',
     'file' => ':attribute harus berupa berkas.',
+    'gte' => [
+        'numeric' => ':attribute harus lebih besar atau sama dengan :value.',
+    ],
     'image' => ':attribute harus berupa gambar.',
     'in' => ':attribute yang dipilih tidak valid.',
     'integer' => ':attribute harus berupa bilangan bulat.',
     'lowercase' => ':attribute harus menggunakan huruf kecil.',
+    'lte' => [
+        'numeric' => ':attribute harus lebih kecil atau sama dengan :value.',
+    ],
     'max' => [
         'array' => ':attribute tidak boleh lebih dari :max item.',
         'file' => ':attribute tidak boleh lebih besar dari :max kilobyte.',
@@ -47,6 +55,7 @@ return [
     ],
     'regex' => 'Format :attribute tidak valid.',
     'required' => ':attribute wajib diisi.',
+    'required_with' => ':attribute wajib diisi jika :values diisi.',
     'same' => ':attribute dan :other harus sama.',
     'string' => ':attribute harus berupa teks.',
     'unique' => ':attribute sudah terdaftar.',

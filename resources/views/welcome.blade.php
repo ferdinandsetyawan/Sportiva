@@ -89,7 +89,7 @@
                         <h3 class="text-base font-semibold">{{ __('sportiva.welcome.module_facilities_title') }}</h3>
                         <p class="text-sm sp-muted">{{ __('sportiva.welcome.module_facilities_desc') }}</p>
                     </div>
-                    <span class="sp-badge self-start">{{ __('sportiva.welcome.status_upcoming') }}</span>
+                    <span class="sp-badge sp-badge-success self-start">{{ __('sportiva.welcome.status_ready') }}</span>
                 </div>
 
                 <div class="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">

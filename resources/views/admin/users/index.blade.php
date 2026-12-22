@@ -30,17 +30,70 @@
             </a>
         </nav>
 
-        {{-- Search & role filter --}}
-        <form method="GET" action="{{ route('admin.users.index') }}" class="sp-card p-4">
+        {{-- Auto search & role filter --}}
+        <div
+            class="space-y-5"
+            data-base-url="{{ route('admin.users.index', [], false) }}"
+            data-status="{{ $status }}"
+            x-data="{
+                search: @js($search),
+                role: @js($role),
+                isLoading: false,
+                controller: null,
+                buildUrl() {
+                    const url = new URL(this.$root.dataset.baseUrl, window.location.origin);
+                    url.searchParams.set('status', this.$root.dataset.status);
+                    if (this.search.trim() !== '') url.searchParams.set('search', this.search.trim());
+                    if (this.role !== 'all' && this.role !== '') url.searchParams.set('role', this.role);
+                    return url.toString();
+                },
+                async fetchResults() {
+                    if (this.controller) this.controller.abort();
+                    this.controller = new AbortController();
+                    const url = this.buildUrl();
+                    this.isLoading = true;
+                    try {
+                        const response = await fetch(url, {
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                            signal: this.controller.signal,
+                        });
+                        if (!response.ok) return;
+                        const html = await response.text();
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        const nextResults = doc.getElementById('users-results');
+                        const currentResults = document.getElementById('users-results');
+                        if (nextResults && currentResults) {
+                            currentResults.innerHTML = nextResults.innerHTML;
+                            window.history.replaceState({}, '', url);
+                        }
+                    } catch (err) {
+                        if (err.name !== 'AbortError') {
+                            console.error(err);
+                        }
+                    } finally {
+                        this.isLoading = false;
+                    }
+                },
+                resetFilters() {
+                    this.search = '';
+                    this.role = 'all';
+                    this.fetchResults();
+                }
+            }"
+        >
+        <form x-ref="filterForm" method="GET" action="{{ route('admin.users.index') }}" @submit.prevent="fetchResults()" class="sp-card p-4">
             <input type="hidden" name="status" value="{{ $status }}">
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                <div class="md:col-span-6">
+                <div class="md:col-span-7">
                     <label for="search" class="sp-label">{{ __('users.filters.search_label') }}</label>
                     <input
                         id="search"
                         type="search"
                         name="search"
+                        x-model="search"
+                        @input.debounce.250ms="fetchResults()"
+                        @search="fetchResults()"
                         value="{{ $search }}"
                         placeholder="{{ __('users.filters.search_placeholder') }}"
                         class="sp-input"
@@ -49,7 +102,7 @@
 
                 <div class="md:col-span-3">
                     <label for="role-filter" class="sp-label">{{ __('users.filters.role_label') }}</label>
-                    <select id="role-filter" name="role" class="sp-input">
+                    <select id="role-filter" name="role" x-model="role" @change="fetchResults()" class="sp-input">
                         <option value="all" @selected($role === 'all')>{{ __('users.filters.all_roles') }}</option>
                         @foreach (\App\Models\User::ROLES as $roleOption)
                             <option value="{{ $roleOption }}" @selected($role === $roleOption)>
@@ -59,19 +112,21 @@
                     </select>
                 </div>
 
-                <div class="md:col-span-3 flex flex-wrap gap-2">
-                    <button type="submit" class="sp-btn sp-btn-primary flex-1">
-                        {{ __('sportiva.actions.filter') }}
-                    </button>
-                    @if ($hasFilters)
-                        <a href="{{ route('admin.users.index', ['status' => $status]) }}" class="sp-btn sp-btn-secondary">
-                            {{ __('sportiva.actions.reset_filters') }}
-                        </a>
-                    @endif
+                <div class="md:col-span-2 flex">
+                    <a
+                        href="{{ route('admin.users.index', ['status' => $status]) }}"
+                        x-show="search.trim() !== '' || role !== 'all'"
+                        x-cloak
+                        @click.prevent="resetFilters()"
+                        class="sp-btn sp-btn-secondary w-full"
+                    >
+                        {{ __('users.actions.reset') }}
+                    </a>
                 </div>
             </div>
         </form>
 
+        <div id="users-results" :class="{ 'opacity-60 transition-opacity': isLoading }" class="space-y-5">
         {{-- Data list or explicit empty state --}}
         @if ($users->isEmpty())
             <section class="sp-card p-8 text-center space-y-3" role="status">
@@ -80,7 +135,7 @@
                     <p class="text-sm sp-muted max-w-md mx-auto">{{ __('users.empty.no_match_desc') }}</p>
                     <div class="pt-1">
                         <a href="{{ route('admin.users.index', ['status' => $status]) }}" class="sp-btn sp-btn-secondary">
-                            {{ __('sportiva.actions.reset_filters') }}
+                            {{ __('users.actions.reset') }}
                         </a>
                     </div>
                 @elseif ($status === 'archived')
@@ -255,5 +310,7 @@
                 </div>
             @endif
         @endif
+        </div>
+        </div>
     </div>
 </x-app-layout>

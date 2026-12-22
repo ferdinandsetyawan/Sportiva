@@ -65,17 +65,15 @@ return [
                     ],
                     [
                         'label_key' => 'sportiva.nav.facilities',
-                        'route' => 'modules.show',
-                        'params' => ['module' => 'facilities'],
-                        'active_module' => 'facilities',
-                        'coming_soon' => true,
+                        'route' => 'admin.facilities.index',
+                        'active' => ['admin.facilities.*', 'admin.categories.*'],
+                        'coming_soon' => false,
                     ],
                     [
                         'label_key' => 'sportiva.nav.schedules',
-                        'route' => 'modules.show',
-                        'params' => ['module' => 'schedules'],
-                        'active_module' => 'schedules',
-                        'coming_soon' => true,
+                        'route' => 'schedules.index',
+                        'active' => ['schedules.*', 'maintenance-slots.*'],
+                        'coming_soon' => false,
                     ],
                     [
                         'label_key' => 'sportiva.nav.bookings',
@@ -122,10 +120,9 @@ return [
                 'items' => [
                     [
                         'label_key' => 'sportiva.nav.schedules',
-                        'route' => 'modules.show',
-                        'params' => ['module' => 'schedules'],
-                        'active_module' => 'schedules',
-                        'coming_soon' => true,
+                        'route' => 'schedules.index',
+                        'active' => ['schedules.*', 'maintenance-slots.*'],
+                        'coming_soon' => false,
                     ],
                     [
                         'label_key' => 'sportiva.nav.check_in',
@@ -166,10 +163,9 @@ return [
                 'items' => [
                     [
                         'label_key' => 'sportiva.nav.explore_facilities',
-                        'route' => 'modules.show',
-                        'params' => ['module' => 'facilities'],
-                        'active_module' => 'facilities',
-                        'coming_soon' => true,
+                        'route' => 'customer.facilities.index',
+                        'active' => 'customer.facilities.*',
+                        'coming_soon' => false,
                     ],
                     [
                         'label_key' => 'sportiva.nav.my_bookings',

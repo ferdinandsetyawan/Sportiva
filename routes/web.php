@@ -1,12 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Customer\FacilityController as CustomerFacilityController;
 use App\Http\Controllers\Customer\FeedbackController as CustomerFeedbackController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MaintenanceSlotController;
 use App\Http\Controllers\ModulePlaceholderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -37,7 +42,14 @@ Route::prefix('admin')
             ->whereNumber('id')
             ->name('users.restore');
 
-        // TODO (Orang 2): Mount CRUD kategori & fasilitas lapangan (admin.facilities.*) di sini.
+        Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::patch('/categories/{id}/restore', [CategoryController::class, 'restore'])
+            ->whereNumber('id')
+            ->name('categories.restore');
+        Route::resource('facilities', FacilityController::class);
+        Route::patch('/facilities/{id}/restore', [FacilityController::class, 'restore'])
+            ->whereNumber('id')
+            ->name('facilities.restore');
         Route::get('/feedbacks', [AdminFeedbackController::class, 'index'])->name('feedbacks.index');
         Route::patch('/feedbacks/{feedback}', [AdminFeedbackController::class, 'update'])->name('feedbacks.update');
         Route::delete('/feedbacks/{feedback}', [AdminFeedbackController::class, 'destroy'])->name('feedbacks.destroy');
@@ -52,9 +64,12 @@ Route::prefix('staff')
         // TODO (Orang 3): Mount daftar booking hari ini & verifikasi check-in QR staff di sini.
     });
 
-// Shared admin + staff middleware group ready for Orang 2 schedule & maintenance CRUD.
+// Shared admin + staff middleware group for schedule & maintenance CRUD.
 Route::middleware(['auth', 'role:admin,staff'])->group(function () {
-    // TODO (Orang 2): Mount CRUD jadwal operasional, peak hour, dan slot maintenance di sini.
+    Route::resource('schedules', ScheduleController::class)->except(['show']);
+    Route::resource('maintenance-slots', MaintenanceSlotController::class)
+        ->parameters(['maintenance-slots' => 'maintenance_slot'])
+        ->except(['show']);
 });
 
 Route::prefix('customer')
@@ -63,7 +78,8 @@ Route::prefix('customer')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'customer'])->name('dashboard');
 
-        // TODO (Orang 2): Mount daftar & filter fasilitas publik/customer di sini.
+        Route::get('/facilities', [CustomerFacilityController::class, 'index'])->name('facilities.index');
+        Route::get('/facilities/{facility}', [CustomerFacilityController::class, 'show'])->name('facilities.show');
         // TODO (Orang 3): Mount CRUD booking, reschedule, Midtrans Snap, dan e-tiket QR di sini.
         Route::resource('feedbacks', CustomerFeedbackController::class)->except(['show']);
     });
